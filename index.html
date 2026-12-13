@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강명옥 전도사님 감사 트리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* 한밤의 성탄 한 장면. 세로 한 줄: 인사말 → 트리 → 장식 달기 → 펼친 편지 → 모든 편지 */
+:root{
+  color-scheme:dark;
+  --night:#141a33; --night-2:#27264d; --snow:#f4efe6; --mist:#b9bbd3;
+  --pine:#2f6b4f; --pine-deep:#1f4a3a; --gold:#f0c56a; --berry:#c8473f; --paper:#fbf6ea; --ink:#2b2a3a;
+  --display:"Gowun Batang","Nanum Myeongjo",serif; --body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:linear-gradient(180deg,var(--night) 0%,var(--night-2) 55%,#3a2f56 100%) fixed;background-color:var(--night);color:var(--snow);font-family:var(--body);font-size:16px;line-height:1.7;word-break:keep-all;-webkit-text-size-adjust:100%}
+#snow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:28px 18px 56px;display:flex;flex-direction:column;gap:22px}
+button,input,textarea{font:inherit}
+button{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hello .from{font-size:13px;letter-spacing:.04em;color:var(--mist);margin:0 0 6px}
+.hello h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,7.4vw,34px);line-height:1.35;margin:0;text-wrap:balance}
+.hello h1 em{font-style:normal;color:var(--gold)}
+.hello .lead{margin:10px 0 0;color:var(--mist);font-size:15px}
+
+.stage svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto;overflow:visible}
+.orn{cursor:pointer}
+.orn .halo{fill:var(--gold);opacity:0;transition:opacity .2s}
+.orn:hover .halo,.orn:focus-visible .halo{opacity:.25}
+.orn.on .halo{opacity:.5}
+.orn:focus{outline:none}
+.orn text{font-family:var(--body);font-size:11px;fill:var(--snow);text-anchor:middle;paint-order:stroke;stroke:var(--pine-deep);stroke-width:3px;stroke-linejoin:round}
+.star{animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.72}}
+.pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.pager button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(244,239,230,.35);background:rgba(20,26,51,.5);cursor:pointer;font-size:18px;line-height:1}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager span{font-size:14px;color:var(--mist);font-variant-numeric:tabular-nums}
+
+.btn{display:block;width:100%;padding:14px 16px;border-radius:12px;border:0;background:var(--berry);color:#fff;font-size:17px;cursor:pointer;box-shadow:0 6px 0 #8f2f2a}
+.btn:active{transform:translateY(2px);box-shadow:0 4px 0 #8f2f2a}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;border:1px solid rgba(43,42,58,.3);color:var(--ink);box-shadow:none;font-size:15px;padding:10px}
+
+.write{background:var(--paper);color:var(--ink);border-radius:14px;padding:20px 18px;box-shadow:0 14px 34px rgba(8,10,28,.45);display:flex;flex-direction:column;gap:14px}
+.write h2{font-family:var(--display);font-size:20px;margin:0}
+.write .hint{margin:-8px 0 0;font-size:14px;color:#6b6577}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.picks button{aspect-ratio:1;border-radius:14px;border:2px solid transparent;background:#efe6d2;cursor:pointer;padding:6px}
+.picks button svg{width:100%;height:100%;display:block}
+.picks button[aria-pressed="true"]{border-color:var(--berry);background:#fff}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;color:#6b6577}
+.field textarea,.field input{width:100%;border:1px solid #cfc5b0;border-radius:10px;background:#fff;color:var(--ink);padding:12px;font-size:16px}
+.field textarea{min-height:108px;resize:vertical;font-family:var(--display);line-height:1.7}
+.field .cnt{align-self:flex-end;font-size:13px;color:#6b6577;font-variant-numeric:tabular-nums}
+.msg{margin:0;font-size:14px;color:var(--berry);min-height:1.4em}
+
+.letter{background:var(--paper);color:var(--ink);border-radius:14px;padding:22px 20px 18px;box-shadow:0 14px 34px rgba(8,10,28,.45);border-top:5px solid var(--berry)}
+.letter .body{font-family:var(--display);font-size:18px;line-height:1.8;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.letter .who{margin:14px 0 0;text-align:right;font-size:14px;color:#6b6577}
+
+.all h2{font-family:var(--display);font-size:20px;margin:10px 0 12px}
+.all ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.all li{background:rgba(244,239,230,.08);border:1px solid rgba(244,239,230,.16);border-radius:12px;padding:14px 16px}
+.all li p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.all li .n{margin-top:6px;font-size:13px;color:var(--gold)}
+.closing{margin:18px 0 0;text-align:center;font-family:var(--display);color:var(--mist);font-size:15px}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+
+<header class="hello">
+  <p class="from">2026 기독교세계관학교 · 사랑의교회 청년부</p>
+  <h1>강명옥 전도사님,<br><em>감사합니다</em></h1>
+  <p class="lead" id="lead">트리를 불러오고 있어요.</p>
+</header>
+
+<section class="stage" aria-label="감사 트리">
+  <svg id="tree" viewBox="0 0 320 410" role="group" aria-label="장식이 달린 성탄 트리">
+    <ellipse cx="160" cy="392" rx="150" ry="16" fill="#f4efe6" opacity=".9"/>
+    <rect x="146" y="352" width="28" height="36" rx="4" fill="#7a5237"/>
+    <path d="M160 222 L286 358 Q160 376 34 358 Z" fill="#1f4a3a"/>
+    <path d="M160 158 L262 282 Q160 298 58 282 Z" fill="#27593f"/>
+    <path d="M160 96 L236 202 Q160 216 84 202 Z" fill="#2f6b4f"/>
+    <path d="M160 46 L212 132 Q160 144 108 132 Z" fill="#3a7d5c"/>
+    <path d="M58 282 Q160 298 262 282" fill="none" stroke="#f4efe6" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <path d="M84 202 Q160 216 236 202" fill="none" stroke="#f4efe6" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <path d="M108 132 Q160 144 212 132" fill="none" stroke="#f4efe6" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <path class="star" d="M160 14 l8.2 17.4 19 2.4 -14 13.2 3.6 18.8 -16.8-9.2 -16.8 9.2 3.6-18.8 -14-13.2 19-2.4z" fill="#f0c56a" stroke="#fff3c9" stroke-width="1.5" stroke-linejoin="round"/>
+    <g id="orns"></g>
+  </svg>
+  <div class="pager" id="pager" hidden>
+    <button type="button" id="prev" aria-label="이전 트리">‹</button>
+    <span id="pageLabel">트리 1 / 1</span>
+    <button type="button" id="next" aria-label="다음 트리">›</button>
+  </div>
+</section>
+
+<button type="button" class="btn" id="open" hidden>장식 달기</button>
+
+<section class="write" id="write" hidden aria-label="장식 달기">
+  <h2>장식을 골라 주세요</h2>
+  <div class="picks" id="picks" role="group" aria-label="장식 고르기"></div>
+  <h2>한마디를 남겨 주세요</h2>
+  <p class="hint">전도사님께 감사했던 일, 축복의 말 무엇이든 좋아요.</p>
+  <div class="field">
+    <label for="text">한마디</label>
+    <textarea id="text" maxlength="100" placeholder="예) 매주 토요일이 기다려졌어요. 감사합니다."></textarea>
+    <span class="cnt" id="cnt">0 / 100</span>
+  </div>
+  <div class="field">
+    <label for="name">이름</label>
+    <input id="name" type="text" maxlength="12" placeholder="예) 김은혜" autocomplete="off">
+  </div>
+  <p class="msg" id="msg" role="alert"></p>
+  <button type="button" class="btn" id="send">트리에 달기</button>
+  <button type="button" class="btn ghost" id="cancel">닫기</button>
+</section>
+
+<section class="letter" id="letter" aria-live="polite" aria-label="펼친 편지">
+  <p class="body" id="letterBody">편지를 불러오고 있어요.</p>
+  <p class="who" id="letterWho"></p>
+</section>
+
+<section class="all" aria-label="모든 편지">
+  <h2>모든 편지</h2>
+  <ol id="list"></ol>
+  <p class="closing">전도사님의 가르침을 삶으로 이어 가겠습니다.<br>기쁜 성탄 맞으세요.</p>
+</section>
+
+</main>
+<script>
+(function(){
+  // 이 파일을 깃허브 페이지 같은 다른 곳에 올릴 때만, 아래에 Apps Script 웹앱 주소(/exec 로 끝남)를 넣습니다.
+  var API="https://script.google.com/macros/s/AKfycbycORw8C9u5wMbZi5tA81g-6Fm2POjaGsoiPTgLcYKS9iO0Nmg8ERiSHEdD2wPyv6cVng/exec";
+
+  var NS="http://www.w3.org/2000/svg", PER=12;
+  var SLOTS=[[160,104],[134,168],[188,174],[110,246],[160,250],[210,246],[160,296],[84,328],[122,318],[160,340],[198,318],[236,328]];
+  // 장식 그림은 고정된 도형이며, 편지 글과 이름은 textContent 로만 넣습니다.
+  var SHAPES=[
+    '<rect x="-3" y="-17" width="6" height="5" rx="1.5" fill="#d9b25a"/><circle r="12" fill="#c8473f"/><path d="M-11 -2 Q0 5 11 -2" fill="none" stroke="#f6d98b" stroke-width="2"/>',
+    '<path d="M0 -13 C7 -13 9 -5 9 2 L12 8 H-12 L-9 2 C-9 -5 -7 -13 0 -13Z" fill="#f0c56a"/><circle cy="10" r="3" fill="#c8473f"/>',
+    '<path d="M0 11 C-16 0 -11 -12 -4 -12 C-1 -12 0 -9 0 -8 C0 -9 1 -12 4 -12 C11 -12 16 0 0 11Z" fill="#e0647a"/>',
+    '<rect x="-11" y="-5" width="22" height="16" rx="2" fill="#f4efe6" stroke="#d9cdb4"/><rect x="-2.5" y="-5" width="5" height="16" fill="#c8473f"/><rect x="-12" y="-9" width="24" height="6" rx="2" fill="#c8473f"/><path d="M0 -9 C-7 -17 -11 -10 0 -9 C11 -10 7 -17 0 -9Z" fill="#f0c56a"/>',
+    '<path d="M0 -13 l3.6 8 8.6 1 -6.4 6 1.7 8.6 -7.5-4.3 -7.5 4.3 1.7-8.6 -6.4-6 8.6-1z" fill="#fff3c9" stroke="#f0c56a" stroke-width="1.5" stroke-linejoin="round"/>',
+    '<rect x="-5" y="-3" width="10" height="14" rx="2" fill="#f4efe6" stroke="#d9cdb4"/><path d="M0 -15 C4 -10 4 -6 0 -4 C-4 -6 -4 -10 0 -15Z" fill="#f0a24a"/><rect x="-9" y="10" width="18" height="4" rx="2" fill="#d9b25a"/>',
+    '<circle r="10" fill="none" stroke="#3f8a5f" stroke-width="6"/><circle cx="-7" cy="-7" r="2" fill="#c8473f"/><circle cx="8" cy="-5" r="2" fill="#c8473f"/><circle cx="-8" cy="6" r="2" fill="#c8473f"/><path d="M0 9 l-6 6 h12z" fill="#c8473f"/>',
+    '<rect x="-3" y="-14" width="6" height="28" rx="1.5" fill="#f0c56a"/><rect x="-10" y="-7" width="20" height="6" rx="1.5" fill="#f0c56a"/>'
+  ];
+  var letters=[], page=0, current=0, picked=0, busy=false, demo=[], readOnly=false;
+  var orns=document.getElementById("orns");
+  function $(id){ return document.getElementById(id); }
+
+  // 서버 호출: Apps Script 안에서는 google.script.run, 밖에서는 API 주소, 둘 다 없으면 이 화면에서만 보이는 연습 모드
+  function call(fn,arg){
+    return new Promise(function(res,rej){
+      if(window.google&&google.script&&google.script.run){
+        var r=google.script.run.withSuccessHandler(res).withFailureHandler(function(e){ rej(new Error(e&&e.message||"잠시 뒤 다시 시도해 주세요.")); });
+        if(arg===undefined) r[fn](); else r[fn](arg);
+      }else if(API){
+        var p=fn==="listLetters"? fetch(API+"?api=list")
+          : fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(arg)});
+        p.then(function(r){return r.json();}).then(function(d){ if(d&&d.error) rej(new Error(d.error)); else res(d); },rej);
+      }else{
+        if(fn==="addLetter") demo.push({name:arg.name||"청년",text:arg.text,orn:arg.orn});
+        res(demo.slice());
+      }
+    });
+  }
+
+  function shortName(n){ n=String(n||""); return n.length>4? n.slice(0,4)+"…":n; }
+  function pages(){ return Math.max(1,Math.ceil(letters.length/PER)); }
+
+  function show(i){
+    current=i;
+    var l=letters[i]; if(!l) return;
+    $("letterBody").textContent=l.text;
+    $("letterWho").textContent="— "+(l.name||"청년");
+    Array.prototype.forEach.call(orns.children,function(g){
+      g.classList.toggle("on", Number(g.getAttribute("data-i"))===i);
+    });
+  }
+
+  function draw(){
+    while(orns.firstChild) orns.removeChild(orns.firstChild);
+    letters.slice(page*PER,page*PER+PER).forEach(function(l,k){
+      var i=page*PER+k, s=SLOTS[k];
+      var g=document.createElementNS(NS,"g");
+      g.setAttribute("class","orn"); g.setAttribute("data-i",i);
+      g.setAttribute("transform","translate("+s[0]+" "+s[1]+")");
+      g.setAttribute("tabindex","0"); g.setAttribute("role","button");
+      g.setAttribute("aria-label",(l.name||"청년")+"의 편지 읽기");
+      g.innerHTML='<circle class="halo" r="21"/>'+SHAPES[(Number(l.orn)||0)%SHAPES.length];
+      var t=document.createElementNS(NS,"text"); t.setAttribute("y","27"); t.textContent=shortName(l.name);
+      g.appendChild(t);
+      g.addEventListener("click",function(){ show(i); $("letter").scrollIntoView({block:"nearest",behavior:"smooth"}); });
+      g.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); show(i); } });
+      orns.appendChild(g);
+    });
+    $("pager").hidden=pages()<2;
+    $("pageLabel").textContent="트리 "+(page+1)+" / "+pages();
+    $("prev").disabled=page===0;
+    $("next").disabled=page===pages()-1;
+
+    var list=$("list");
+    while(list.firstChild) list.removeChild(list.firstChild);
+    letters.forEach(function(l){
+      var li=document.createElement("li"), p=document.createElement("p"), n=document.createElement("p");
+      p.textContent=l.text; n.className="n"; n.textContent=l.name||"청년";
+      li.appendChild(p); li.appendChild(n); list.appendChild(li);
+    });
+
+    if(letters.length){
+      $("lead").textContent="청년들의 마음 "+letters.length+"개가 트리에 달렸어요. 장식을 눌러 읽어 보세요.";
+      var lo=page*PER, hi=Math.min(letters.length,lo+PER)-1;
+      show(Math.min(Math.max(current,lo),hi));
+    }else{
+      $("lead").textContent=readOnly? "아직 달린 장식이 없어요." : "아직 달린 장식이 없어요. 첫 장식을 달아 주세요.";
+      $("letterBody").textContent=readOnly? "곧 편지가 달릴 거예요." : "장식을 달면 여기에 편지가 펼쳐져요.";
+      $("letterWho").textContent="";
+    }
+  }
+
+  function setLetters(arr,jumpToLast){
+    letters=(Array.isArray(arr)?arr:[]).filter(function(l){return l&&l.text;});
+    if(page>pages()-1) page=pages()-1;
+    if(jumpToLast&&letters.length){ current=letters.length-1; page=pages()-1; }
+    draw();
+  }
+
+  function load(){
+    call("listLetters").then(function(arr){ if(!busy) setLetters(arr,false); })
+    .catch(function(){ if(!letters.length) $("lead").textContent="트리를 불러오지 못했어요. 화면을 새로 고쳐 주세요."; });
+  }
+
+  $("prev").addEventListener("click",function(){ if(page>0){page--; current=page*PER; draw();} });
+  $("next").addEventListener("click",function(){ if(page<pages()-1){page++; current=page*PER; draw();} });
+
+  // 장식 고르기
+  SHAPES.forEach(function(sh,i){
+    var b=document.createElement("button");
+    b.type="button"; b.setAttribute("aria-label","장식 "+(i+1)); b.setAttribute("aria-pressed",i===0?"true":"false");
+    b.innerHTML='<svg viewBox="-22 -22 44 44" aria-hidden="true">'+sh+'</svg>';
+    b.addEventListener("click",function(){
+      picked=i;
+      Array.prototype.forEach.call($("picks").children,function(x,k){ x.setAttribute("aria-pressed",k===i?"true":"false"); });
+    });
+    $("picks").appendChild(b);
+  });
+
+  $("open").addEventListener("click",function(){ $("write").hidden=false; $("open").hidden=true; $("write").scrollIntoView({block:"start",behavior:"smooth"}); });
+  $("cancel").addEventListener("click",function(){ $("write").hidden=true; $("open").hidden=false; });
+  $("text").addEventListener("input",function(){ $("cnt").textContent=$("text").value.length+" / 100"; });
+
+  $("send").addEventListener("click",function(){
+    if(busy) return;
+    var text=$("text").value.trim(), name=$("name").value.trim();
+    if(!text){ $("msg").textContent="한마디를 적어 주세요."; $("text").focus(); return; }
+    if(!name){ $("msg").textContent="이름을 적어 주세요."; $("name").focus(); return; }
+    busy=true; $("msg").textContent=""; $("send").disabled=true; $("send").textContent="다는 중이에요";
+    call("addLetter",{text:text,name:name,orn:picked}).then(function(arr){
+      busy=false; $("send").disabled=false; $("send").textContent="트리에 달기";
+      $("text").value=""; $("cnt").textContent="0 / 100";
+      $("write").hidden=true; $("open").hidden=false;
+      setLetters(arr,true);
+      document.getElementById("tree").scrollIntoView({block:"start",behavior:"smooth"});
+    }).catch(function(e){
+      busy=false; $("send").disabled=false; $("send").textContent="트리에 달기";
+      $("msg").textContent="달지 못했어요. "+(e&&e.message||"잠시 뒤 다시 눌러 주세요.");
+    });
+  });
+
+  // 주소 끝에 ?view=read 가 붙으면 읽기 전용: 장식 달기 버튼을 보이지 않게 둡니다.
+  function setMode(v){ readOnly=(v==="read"); $("open").hidden=readOnly; if(!letters.length) draw(); }
+  if(window.google&&google.script&&google.script.url&&google.script.url.getLocation){
+    google.script.url.getLocation(function(loc){ setMode(loc&&loc.parameter&&loc.parameter.view); });
+  }else{
+    var v=""; try{ v=new URLSearchParams(location.search).get("view")||""; }catch(e){}
+    setMode(v);
+  }
+
+  load();
+  setInterval(function(){ if(!document.hidden&&$("write").hidden) load(); },30000);
+
+  // 눈
+  var c=$("snow"), x=c.getContext("2d"), flakes=[], W=0, H=0;
+  var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){ var d=Math.min(window.devicePixelRatio||1,2); W=window.innerWidth; H=window.innerHeight; c.width=W*d; c.height=H*d; x.setTransform(d,0,0,d,0,0); }
+  function seed(){ flakes=[]; for(var i=0;i<60;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2,v:.25+Math.random()*.7,p:Math.random()*6.28}); }
+  function frame(t){
+    x.clearRect(0,0,W,H); x.fillStyle="rgba(244,239,230,.8)";
+    for(var i=0;i<flakes.length;i++){ var f=flakes[i];
+      if(!still){ f.y+=f.v; f.x+=Math.sin(t/1600+f.p)*.3; if(f.y>H+4){f.y=-4;f.x=Math.random()*W;} }
+      x.beginPath(); x.arc(f.x,f.y,f.r,0,6.28); x.fill(); }
+    if(!still) requestAnimationFrame(frame);
+  }
+  size(); seed(); frame(0);
+  window.addEventListener("resize",function(){ size(); seed(); if(still) frame(0); });
+})();
+</script>
+</body>
+</html>
