@@ -133,17 +133,17 @@ button{color:inherit}
   <p class="who" id="letterWho"></p>
 </section>
 
-<section class="all" aria-label="모든 편지">
+<section class="all" id="all" aria-label="모든 편지" hidden>
   <h2>모든 편지</h2>
   <ol id="list"></ol>
-  <p class="closing">3주간의 여정 행복했습니다.<br>기쁜 성탄 맞으세요.</p>
+  <p class="closing">3주간의 여정 감사했습니다.<br>기쁜 성탄 맞으세요.</p>
 </section>
 
 </main>
 <script>
 (function(){
   // 이 파일을 깃허브 페이지 같은 다른 곳에 올릴 때만, 아래에 Apps Script 웹앱 주소(/exec 로 끝남)를 넣습니다.
-  var API="https://script.google.com/macros/s/AKfycbycORw8C9u5wMbZi5tA81g-6Fm2POjaGsoiPTgLcYKS9iO0Nmg8ERiSHEdD2wPyv6cVng/exec";
+  var API="";
 
   var NS="http://www.w3.org/2000/svg", PER=12;
   var SLOTS=[[160,104],[134,168],[188,174],[110,246],[160,250],[210,246],[160,296],[84,328],[122,318],[160,340],[198,318],[236,328]];
@@ -158,7 +158,7 @@ button{color:inherit}
     '<circle r="10" fill="none" stroke="#3f8a5f" stroke-width="6"/><circle cx="-7" cy="-7" r="2" fill="#c8473f"/><circle cx="8" cy="-5" r="2" fill="#c8473f"/><circle cx="-8" cy="6" r="2" fill="#c8473f"/><path d="M0 9 l-6 6 h12z" fill="#c8473f"/>',
     '<rect x="-3" y="-14" width="6" height="28" rx="1.5" fill="#f0c56a"/><rect x="-10" y="-7" width="20" height="6" rx="1.5" fill="#f0c56a"/>'
   ];
-  var letters=[], page=0, current=0, picked=0, busy=false, demo=[], readOnly=false;
+  var letters=[], page=0, current=0, picked=0, busy=false, demo=[], readOnly=false, KEY="", mine=null;
   var orns=document.getElementById("orns");
   function $(id){ return document.getElementById(id); }
 
@@ -169,12 +169,12 @@ button{color:inherit}
         var r=google.script.run.withSuccessHandler(res).withFailureHandler(function(e){ rej(new Error(e&&e.message||"잠시 뒤 다시 시도해 주세요.")); });
         if(arg===undefined) r[fn](); else r[fn](arg);
       }else if(API){
-        var p=fn==="listLetters"? fetch(API+"?api=list")
+        var p=fn==="listLetters"? fetch(API+"?api=list&key="+encodeURIComponent(arg||""))
           : fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(arg)});
         p.then(function(r){return r.json();}).then(function(d){ if(d&&d.error) rej(new Error(d.error)); else res(d); },rej);
       }else{
         if(fn==="addLetter") demo.push({name:arg.name||"청년",text:arg.text,orn:arg.orn});
-        res(demo.slice());
+        res(demo.map(function(l){ return KEY? {name:l.name,text:l.text,orn:l.orn} : {name:l.name,orn:l.orn}; }));
       }
     });
   }
@@ -185,7 +185,7 @@ button{color:inherit}
   function show(i){
     current=i;
     var l=letters[i]; if(!l) return;
-    $("letterBody").textContent=l.text;
+    $("letterBody").textContent=l.text||"이 편지는 전도사님만 읽을 수 있어요.";
     $("letterWho").textContent="— "+(l.name||"청년");
     Array.prototype.forEach.call(orns.children,function(g){
       g.classList.toggle("on", Number(g.getAttribute("data-i"))===i);
@@ -215,14 +215,16 @@ button{color:inherit}
 
     var list=$("list");
     while(list.firstChild) list.removeChild(list.firstChild);
+    $("all").hidden=!KEY;
     letters.forEach(function(l){
+      if(!l.text) return;
       var li=document.createElement("li"), p=document.createElement("p"), n=document.createElement("p");
       p.textContent=l.text; n.className="n"; n.textContent=l.name||"청년";
       li.appendChild(p); li.appendChild(n); list.appendChild(li);
     });
 
     if(letters.length){
-      $("lead").textContent="청년들의 마음 "+letters.length+"개가 트리에 달렸어요. 장식을 눌러 읽어 보세요.";
+      $("lead").textContent="청년들의 마음 "+letters.length+"개가 트리에 달렸어요. "+(KEY? "장식을 눌러 읽어 보세요." : "편지는 전도사님께만 전해져요.");
       var lo=page*PER, hi=Math.min(letters.length,lo+PER)-1;
       show(Math.min(Math.max(current,lo),hi));
     }else{
@@ -233,14 +235,16 @@ button{color:inherit}
   }
 
   function setLetters(arr,jumpToLast){
-    letters=(Array.isArray(arr)?arr:[]).filter(function(l){return l&&l.text;});
+    letters=(Array.isArray(arr)?arr:[]).filter(function(l){return l&&typeof l==="object";}).map(function(l){ return {name:l.name,text:l.text,orn:l.orn}; });
+    // 방금 내가 단 편지는 내 화면에서만 다시 보여 줍니다.
+    if(mine&&letters[mine.i]&&!letters[mine.i].text&&letters[mine.i].name===mine.name) letters[mine.i].text=mine.text;
     if(page>pages()-1) page=pages()-1;
     if(jumpToLast&&letters.length){ current=letters.length-1; page=pages()-1; }
     draw();
   }
 
   function load(){
-    call("listLetters").then(function(arr){ if(!busy) setLetters(arr,false); })
+    call("listLetters",KEY).then(function(arr){ if(!busy) setLetters(arr,false); })
     .catch(function(){ if(!letters.length) $("lead").textContent="트리를 불러오지 못했어요. 화면을 새로 고쳐 주세요."; });
   }
 
@@ -273,7 +277,10 @@ button{color:inherit}
       busy=false; $("send").disabled=false; $("send").textContent="트리에 달기";
       $("text").value=""; $("cnt").textContent="0 / 100";
       $("write").hidden=true; $("open").hidden=false;
+      var n=Array.isArray(arr)?arr.length:0;
+      for(var j=n-1;j>=0;j--){ if(arr[j]&&arr[j].name===name){ mine={i:j,name:name,text:text}; break; } }
       setLetters(arr,true);
+      if(mine){ current=mine.i; page=Math.floor(mine.i/PER); draw(); }
       document.getElementById("tree").scrollIntoView({block:"start",behavior:"smooth"});
     }).catch(function(e){
       busy=false; $("send").disabled=false; $("send").textContent="트리에 달기";
@@ -282,15 +289,15 @@ button{color:inherit}
   });
 
   // 주소 끝에 ?view=read 가 붙으면 읽기 전용: 장식 달기 버튼을 보이지 않게 둡니다.
-  function setMode(v){ readOnly=(v==="read"); $("open").hidden=readOnly; if(!letters.length) draw(); }
+  // ?key=열쇠 가 붙으면 전도사님용: 편지 글이 보이고 버튼은 숨깁니다.
+  function setMode(v,k){ KEY=String(k||""); readOnly=(v==="read")||!!KEY; $("open").hidden=readOnly; if(!letters.length) draw(); load(); }
   if(window.google&&google.script&&google.script.url&&google.script.url.getLocation){
-    google.script.url.getLocation(function(loc){ setMode(loc&&loc.parameter&&loc.parameter.view); });
+    google.script.url.getLocation(function(loc){ var q=(loc&&loc.parameter)||{}; setMode(q.view,q.key); });
   }else{
-    var v=""; try{ v=new URLSearchParams(location.search).get("view")||""; }catch(e){}
-    setMode(v);
+    var v="",k=""; try{ var sp=new URLSearchParams(location.search); v=sp.get("view")||""; k=sp.get("key")||""; }catch(e){}
+    setMode(v,k);
   }
 
-  load();
   setInterval(function(){ if(!document.hidden&&$("write").hidden) load(); },30000);
 
   // 눈
